@@ -2,6 +2,7 @@
 import { Form, Head } from "@inertiajs/vue3"
 import { LoaderCircle } from "lucide-vue-next"
 
+import TeamInvitationAlert from "@/components/TeamInvitationAlert.vue"
 import TextLink from "@/components/TextLink.vue"
 import { Button } from "@/components/ui/button"
 import {
@@ -13,6 +14,9 @@ import {
 import { Input } from "@/components/ui/input"
 import AuthBase from "@/layouts/AuthLayout.vue"
 import { sessions, users } from "@/routes"
+import type { UsersNew } from "@/types"
+
+defineProps<UsersNew>()
 </script>
 
 <template>
@@ -29,6 +33,12 @@ import { sessions, users } from "@/routes"
       class="flex flex-col gap-6"
       #default="{ errors, processing }"
     >
+      <TeamInvitationAlert
+        v-if="team_invitation"
+        :invitation="team_invitation"
+        action="Register"
+      />
+
       <FieldGroup>
         <Field>
           <FieldLabel for="name">Name</FieldLabel>
@@ -101,7 +111,7 @@ import { sessions, users } from "@/routes"
       <div class="text-muted-foreground text-center text-sm">
         Already have an account?
         <TextLink
-          :href="sessions.new()"
+          :href="sessions.new({ query: { invitation: team_invitation?.code } })"
           class="underline underline-offset-4"
           :tabindex="6"
           >Log in</TextLink

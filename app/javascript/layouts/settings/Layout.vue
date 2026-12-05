@@ -10,6 +10,7 @@ import {
   settingsPasswords,
   settingsProfiles,
   settingsSessions,
+  settingsTeams,
 } from "@/routes"
 import { type NavItem } from "@/types"
 
@@ -29,6 +30,10 @@ const sidebarNavItems: NavItem[] = [
   {
     title: "Sessions",
     href: settingsSessions.index().url,
+  },
+  {
+    title: "Teams",
+    href: settingsTeams.index().url,
   },
   {
     title: "Appearance",
@@ -55,7 +60,7 @@ const page = usePage()
             variant="ghost"
             :class="[
               'w-full justify-start',
-              { 'bg-muted': page.url === item.href },
+              { 'bg-muted': page.url.startsWith(item.href) },
             ]"
             as-child
           >

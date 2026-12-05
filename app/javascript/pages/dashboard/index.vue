@@ -1,22 +1,33 @@
 <script setup lang="ts">
-import { Head } from "@inertiajs/vue3"
+import { Head, usePage } from "@inertiajs/vue3"
+import { computed } from "vue"
 
+import PendingInvitationsModal from "@/components/PendingInvitationsModal.vue"
 import AppLayout from "@/layouts/AppLayout.vue"
-import { dashboard } from "@/routes"
-import { type BreadcrumbItem } from "@/types"
+import { dashboardRoute } from "@/lib/dashboard-route"
+import { type BreadcrumbItem, type DashboardShow } from "@/types"
 
 import PlaceholderPattern from "../../components/PlaceholderPattern.vue"
 
-const breadcrumbs: BreadcrumbItem[] = [
+defineProps<DashboardShow>()
+
+const page = usePage()
+
+const breadcrumbs = computed<BreadcrumbItem[]>(() => [
   {
     title: "Dashboard",
-    href: dashboard.index().url,
+    href: dashboardRoute(page.props.current_team).url,
   },
-]
+])
 </script>
 
 <template>
   <Head :title="breadcrumbs[breadcrumbs.length - 1].title" />
+
+  <PendingInvitationsModal
+    v-if="pending_invitations.length > 0"
+    :invitations="pending_invitations"
+  />
 
   <AppLayout :breadcrumbs="breadcrumbs">
     <div

@@ -2,6 +2,7 @@
 import { Form, Head } from "@inertiajs/vue3"
 import { LoaderCircle } from "lucide-vue-next"
 
+import TeamInvitationAlert from "@/components/TeamInvitationAlert.vue"
 import TextLink from "@/components/TextLink.vue"
 import { Button } from "@/components/ui/button"
 import {
@@ -13,6 +14,9 @@ import {
 import { Input } from "@/components/ui/input"
 import AuthBase from "@/layouts/AuthLayout.vue"
 import { identityPasswordResets, sessions, users } from "@/routes"
+import type { SessionsNew } from "@/types"
+
+defineProps<SessionsNew>()
 </script>
 
 <template>
@@ -21,6 +25,12 @@ import { identityPasswordResets, sessions, users } from "@/routes"
     description="Enter your email and password below to log in"
   >
     <Head title="Log in" />
+
+    <TeamInvitationAlert
+      v-if="team_invitation"
+      :invitation="team_invitation"
+      action="Log in"
+    />
 
     <Form
       :action="sessions.create()"
@@ -80,7 +90,11 @@ import { identityPasswordResets, sessions, users } from "@/routes"
 
       <div class="text-muted-foreground text-center text-sm">
         Don't have an account?
-        <TextLink :href="users.new()" :tabindex="5">Sign up</TextLink>
+        <TextLink
+          :href="users.new({ query: { invitation: team_invitation?.code } })"
+          :tabindex="5"
+          >Sign up</TextLink
+        >
       </div>
     </Form>
   </AuthBase>
