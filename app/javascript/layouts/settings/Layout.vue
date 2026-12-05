@@ -55,7 +55,7 @@ const page = usePage()
             variant="ghost"
             :class="[
               'w-full justify-start',
-              { 'bg-muted': page.url === item.href },
+              { 'bg-muted': page.url.startsWith(item.href) },
             ]"
             as-child
           >
